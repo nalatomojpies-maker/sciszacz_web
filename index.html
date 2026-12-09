@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-theme="light">
+<html lang="pl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -504,7 +504,7 @@
     var r=document.documentElement,b=document.getElementById('tt');
     function a(t){r.setAttribute('data-theme',t);b.textContent=t==='dark'?'JASNY':'CIEMNY'}
     var v=null;try{v=localStorage.getItem('breakdown-theme')}catch(e){}
-    a(v==='dark'?'dark':'light');
+    a(v==='light'?'light':'dark');
     b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';a(n);try{localStorage.setItem('breakdown-theme',n)}catch(e){}});
   })();
 </script>
