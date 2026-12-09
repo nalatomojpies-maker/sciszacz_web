@@ -39,7 +39,7 @@
 </style>
 <header class="bar"><div class="w">
   <a class="logo d" href="#top"><img src="logo.png" alt="">Breakdown</a>
-  <nav aria-label="Nawigacja"><a href="#tryby">Tryby</a><a href="#otoczenie">Otoczenie</a><a href="#alarm">Alarm</a><a href="#porownanie">Porównanie</a><a href="#uprawnienia">Uprawnienia</a></nav>
+  <nav aria-label="Nawigacja"><a href="#wyjatkowe">Wyjątkowe</a><a href="#tryby">Tryby</a><a href="#otoczenie">Otoczenie</a><a href="#alarm">Alarm</a><a href="#porownanie">Porównanie</a><a href="#uprawnienia">Uprawnienia</a></nav>
   <a class="dl" href="https://github.com/nalatomojpies-maker/Sciszacz/releases/latest/download/Breakdown.apk">POBIERZ APK ↓</a>
   <button class="tt" id="tt" type="button" aria-label="Przełącz jasny lub ciemny motyw">CIEMNY</button>
 </div></header>
@@ -182,8 +182,56 @@
   .mode dd{margin:0;font-size:15px}
   @media(max-width:900px){.modes{grid-template-columns:1fr}.modes>span{display:none}}
 </style>
+<style>
+  .uniq{display:grid;grid-template-columns:120px 1fr 1fr;gap:24px}
+  .u{border:2px solid var(--ink);display:flex;flex-direction:column}
+  .u .top{padding:22px 24px;border-bottom:1px solid var(--ink)}
+  .u .k{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red)}
+  .u h3{font-size:clamp(40px,4.6vw,56px);margin:8px 0 10px}
+  .u p{margin:0;color:var(--ink2);font-size:15.5px}
+  .u .viz{padding:20px 24px;background:var(--paper2);flex:1}
+  .u .viz .lbl{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--ink2);display:flex;justify-content:space-between}
+  .buf{display:flex;height:44px;margin:8px 0 10px;border:1px solid var(--ink)}
+  .buf .pre{flex:6;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 7px);opacity:.55}
+  .buf .hit{width:4px;background:var(--red)}
+  .buf .post{flex:5;background:repeating-linear-gradient(90deg,var(--red) 0 2px,transparent 2px 7px);opacity:.7}
+  .rbtn{display:inline-block;border:2px solid var(--ink);padding:9px 14px;font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.05em;background:var(--ink);color:var(--paper)}
+  .shake{display:flex;align-items:center;gap:18px}
+  .ph{width:46px;height:80px;border:3px solid var(--ink);border-radius:9px;animation:sh 2.4s ease-in-out infinite;flex:none}
+  @keyframes sh{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-14deg)}72%{transform:rotate(14deg)}78%{transform:rotate(-10deg)}84%{transform:rotate(8deg)}90%{transform:rotate(0)}}
+  .flow{font:600 12.5px "IBM Plex Mono",monospace;line-height:1.9}
+  .flow b{color:var(--red)}
+  .u small{display:block;margin-top:10px;font-size:13px;color:var(--ink2)}
+  @media(max-width:900px){.uniq{grid-template-columns:1fr}.uniq>span{display:none}}
+</style>
+<section class="sec w" id="wyjatkowe">
+  <div class="sh"><span class="n">02 / TYLKO W BREAKDOWN</span><div><h2 class="d">Dwie rzeczy, których brakuje Twoim słuchawkom</h2><p>Takich funkcji nie znaleźliśmy w dokumentacji słuchawek dużych producentów.</p></div></div>
+  <div class="uniq">
+    <span></span>
+    <article class="u">
+      <div class="top"><span class="k">POWTÓRKA</span><h3 class="d">Co przegapiłem?</h3>
+        <p>Muzyka ucichła, ale pierwszych słów już nie usłyszałeś? Jedno stuknięcie odtwarza to, co ktoś powiedział, zanim aplikacja zareagowała. Przycisk jest na ekranie i w powiadomieniu.</p></div>
+      <div class="viz" aria-hidden="true">
+        <div class="lbl"><span>≈ 6 s PRZED</span><span>WYKRYCIE</span><span>≈ 5 s PO</span></div>
+        <div class="buf"><span class="pre"></span><span class="hit"></span><span class="post"></span></div>
+        <span class="rbtn">▶ CO PRZEGAPIŁEM?</span>
+        <small>Te kilka sekund jest trzymane tylko w pamięci telefonu. Nigdy nie jest zapisywane ani wysyłane i znika po wyłączeniu nasłuchu.</small>
+      </div>
+    </article>
+    <article class="u">
+      <div class="top"><span class="k">GEST</span><h3 class="d">Potrząśnij</h3>
+        <p>Ktoś zagaduje, a telefon jest w kieszeni? Potrząśnij nim. Bez wyjmowania, bez szukania przycisku. Krótka wibracja potwierdza zmianę.</p></div>
+      <div class="viz">
+        <div class="shake"><span class="ph" aria-hidden="true"></span>
+          <div class="flow"><b>MULTIMEDIA</b> → muzyka staje, słyszysz otoczenie<br><b>OTOCZENIE</b> → wzmacnianie się wycisza<br><b>PONOWNIE</b> → wszystko wraca</div></div>
+        <small>Czujnik ruchu zużywa odrobinę więcej baterii. Funkcję włączasz w ustawieniach.</small>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="sec w" id="tryby">
-  <div class="sh"><span class="n">02 / TRYBY</span><div><h2 class="d">Dwa tryby. Sześć reakcji.</h2><p>Najpierw wybierasz, czego słuchasz. Potem, co ma się stać, gdy mikrofon usłyszy głos.</p></div></div>
+  <div class="sh"><span class="n">03 / TRYBY</span><div><h2 class="d">Dwa tryby. Sześć reakcji.</h2><p>Najpierw wybierasz, czego słuchasz. Potem, co ma się stać, gdy mikrofon usłyszy głos.</p></div></div>
   <div class="modes">
     <span></span>
     <article class="mode">
@@ -224,7 +272,7 @@
   @media(max-width:900px){.tech{grid-template-columns:1fr}.tech>span{display:none}.figs{grid-template-columns:repeat(2,1fr)}.knobs{grid-template-columns:1fr}}
 </style>
 <section class="sec w" id="otoczenie">
-  <div class="sh"><span class="n">03 / OTOCZENIE</span><div><h2 class="d">Słuchawki, które słyszą więcej niż Ty</h2><p>Tryb OTOCZENIE zamienia słuchawki we wzmacniacz. Zaprojektowany tak, żeby nie było echa, szumu ani bolesnych pików.</p></div></div>
+  <div class="sh"><span class="n">04 / OTOCZENIE</span><div><h2 class="d">Słuchawki, które słyszą więcej niż Ty</h2><p>Tryb OTOCZENIE zamienia słuchawki we wzmacniacz. Zaprojektowany tak, żeby nie było echa, szumu ani bolesnych pików.</p></div></div>
   <div class="tech">
     <span></span>
     <div>
@@ -259,7 +307,7 @@
   @media(max-width:900px){.alarm{grid-template-columns:1fr}.alarm>span{display:none}.alarm li{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="sec w" id="alarm">
-  <div class="sh"><span class="n">04 / ALARM</span><div><h2 class="d">Dzwonek, pukanie, wołanie. Nie przegapisz.</h2><p>Gdy aplikacja usłyszy głos lub głośny dźwięk, włącza alarm i powtarza go co kilka sekund, aż go wyłączysz. Ty wybierasz, jak ma Cię zawiadomić.</p></div></div>
+  <div class="sh"><span class="n">05 / ALARM</span><div><h2 class="d">Dzwonek, pukanie, wołanie. Nie przegapisz.</h2><p>Gdy aplikacja usłyszy głos lub głośny dźwięk, włącza alarm i powtarza go co kilka sekund, aż go wyłączysz. Ty wybierasz, jak ma Cię zawiadomić.</p></div></div>
   <div class="alarm">
     <span></span>
     <ul>
@@ -292,7 +340,7 @@
   @media(max-width:900px){.lv{grid-template-columns:1fr}.lv>span{display:none}.lv article+article{padding-left:0;border-left:0}}
 </style>
 <section class="sec w" id="poziomy">
-  <div class="sh"><span class="n">05 / OBSŁUGA</span><div><h2 class="d">Proste na start. Szczegółowe, kiedy chcesz.</h2><p>Przy pierwszym uruchomieniu wybierasz, jak chcesz korzystać. Zmienisz to w każdej chwili.</p></div></div>
+  <div class="sh"><span class="n">06 / OBSŁUGA</span><div><h2 class="d">Proste na start. Szczegółowe, kiedy chcesz.</h2><p>Przy pierwszym uruchomieniu wybierasz, jak chcesz korzystać. Zmienisz to w każdej chwili.</p></div></div>
   <div class="lv">
     <span></span>
     <article><h3 class="d"><span>■</span> Łatwy</h3><p>Kilka przycisków i ustawienia dobrane automatycznie.</p>
@@ -314,7 +362,7 @@
   @media(max-width:760px){.sc{grid-template-columns:1fr}.sc>span{display:none}.sc tr{display:grid}.sc td{border:0!important;padding:4px 0}.sc tr{border-top:1px solid var(--rule);padding:12px 0}}
 </style>
 <section class="sec w" id="scenariusze">
-  <div class="sh"><span class="n">06 / SCENARIUSZE</span><div><h2 class="d">Stuknij UŻYJ i START</h2><p>Gotowe ustawienia: aplikacja sama dobiera tryb, profil i reakcję.</p></div></div>
+  <div class="sh"><span class="n">07 / SCENARIUSZE</span><div><h2 class="d">Stuknij UŻYJ i START</h2><p>Gotowe ustawienia: aplikacja sama dobiera tryb, profil i reakcję.</p></div></div>
   <div class="sc">
     <span></span>
     <table>
@@ -348,7 +396,7 @@
   @media(max-width:800px){.fav,.cmpw{grid-template-columns:1fr}.fav>span,.cmpw>span{display:none}.lim{grid-template-columns:1fr}}
 </style>
 <section class="sec w" id="porownanie">
-  <div class="sh"><span class="n">07 / PORÓWNANIE</span><div><h2 class="d">Twoje słuchawki tego nie mają?</h2><p>Ten od konsol, Szarlotkarz, Znany Koreańczyk i Szeefu mają podobne rozwiązania, ale nie tak rozbudowane i nie tak personalizowane. I działają tylko z ich słuchawkami.</p></div></div>
+  <div class="sh"><span class="n">08 / PORÓWNANIE</span><div><h2 class="d">Twoje słuchawki tego nie mają?</h2><p>Ten od konsol, Szarlotkarz, Znany Koreańczyk i Szeefu mają podobne rozwiązania, ale nie tak rozbudowane i nie tak personalizowane. I działają tylko z ich słuchawkami.</p></div></div>
   <div class="fav"><span></span><p>Masz ulubione słuchawki bez takich funkcji i nie chcesz ich zamieniać na inne? <b>Teraz już wiesz, czego Ci brakowało.</b></p></div>
   <div class="cmpw"><span></span><div>
     <div class="cmp"><table>
@@ -358,6 +406,8 @@
         <tr><td>Działa z różnymi słuchawkami</td><td class="us"><span class="y">Dowolne</span></td><td class="n">Tylko własne</td><td class="n">Tylko własne</td><td class="n">Tylko własne</td><td class="n">Tylko własne</td></tr>
         <tr><td>Działa z dowolnym odtwarzaczem</td><td class="us"><span class="y">Tak</span></td><td class="n">Zależy od aplikacji</td><td class="n">Zależy od aplikacji</td><td class="n">Zależy od aplikacji</td><td class="n">Zależy od aplikacji</td></tr>
         <tr><td>Wybór reakcji</td><td class="us"><span class="y">Wycisz, pauza, stop, wzmocnij, alarm</span></td><td class="n">Pauza</td><td class="n">Ściszenie</td><td class="n">Ściszenie</td><td class="n">Pauza</td></tr>
+        <tr><td>Powtórka „Co przegapiłem?”</td><td class="us"><span class="y">Tak</span></td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td></tr>
+        <tr><td>Potrząśnij, by słuchać otoczenia</td><td class="us"><span class="y">Tak</span></td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td></tr>
         <tr><td>Stop bez samowznowienia</td><td class="us"><span class="y">Tak</span></td><td class="n">Nie</td><td class="n">Nie</td><td class="n">Nie</td><td class="n">—</td></tr>
         <tr><td>Alarm z wibracją, ekranem, latarką</td><td class="us"><span class="y">Tak</span></td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td></tr>
         <tr><td>Profile z własnymi ustawieniami</td><td class="us"><span class="y">Tak</span></td><td class="n">Tryby wg miejsca</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td><td class="n">Nie znaleziono</td></tr>
@@ -384,9 +434,11 @@
   @media(max-width:900px){.all{grid-template-columns:1fr}.all>span{display:none}.all dl{grid-template-columns:1fr}.all dl div{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="sec w" id="funkcje">
-  <div class="sh"><span class="n">08 / FUNKCJE</span><div><h2 class="d">Pełna lista</h2></div></div>
+  <div class="sh"><span class="n">09 / FUNKCJE</span><div><h2 class="d">Pełna lista</h2></div></div>
   <div class="all"><span></span>
     <dl>
+      <div><dt>Co przegapiłem?</dt><dd>Powtórka ok. 6 s przed i 5 s po wykryciu, tylko z pamięci telefonu.</dd></div>
+      <div><dt>Potrząśnij</dt><dd>Gest przełącza na słuchanie otoczenia i z powrotem.</dd></div>
       <div><dt>Profile</dt><dd>Praca, Dom, Spokój i własne, każdy z osobnymi ustawieniami.</dd></div>
       <div><dt>Rodzaj dźwięku (PRO)</dt><dd>Mowa, płacz lub krzyk, dzwonek lub alarm, stukanie. Reaguje tylko na wybrane. Rozpoznawanie jest przybliżone.</dd></div>
       <div><dt>Ochrona słuchu</dt><dd>Liczy dzienny czas głośnego słuchania i ostrzega po przekroczeniu limitu.</dd></div>
@@ -420,10 +472,10 @@
   @media(max-width:760px){.perm{grid-template-columns:1fr}.perm>span{display:none}.perm td:first-child{width:auto}}
 </style>
 <section class="sec w" id="uprawnienia">
-  <div class="sh"><span class="n">09 / UPRAWNIENIA</span><div><h2 class="d">Nic nie wychodzi z telefonu</h2><p>Bez konta, reklam i analityki. Dźwięk jest przetwarzany na bieżąco i nigdzie nie zapisywany. Każdą zgodę cofniesz w ustawieniach telefonu.</p></div></div>
+  <div class="sh"><span class="n">10 / UPRAWNIENIA</span><div><h2 class="d">Nic nie wychodzi z telefonu</h2><p>Bez konta, reklam i analityki. Dźwięk jest przetwarzany na bieżąco. Powtórka trzyma tylko kilka ostatnich sekund w pamięci i kasuje je po wyłączeniu nasłuchu. Każdą zgodę cofniesz w ustawieniach telefonu.</p></div></div>
   <div class="perm"><span></span>
     <table>
-      <tr><td>Mikrofon</td><td>Wykrywanie głosu i tryb OTOCZENIE. Nic nie jest nagrywane ani wysyłane.</td><td class="q">WYMAGANE</td></tr>
+      <tr><td>Mikrofon</td><td>Wykrywanie głosu, tryb OTOCZENIE i powtórka. Do powtórki kilka ostatnich sekund jest trzymanych tylko w pamięci. Nic nie jest zapisywane w pliku ani wysyłane.</td><td class="q">WYMAGANE</td></tr>
       <tr><td>Powiadomienia</td><td>Stałe powiadomienie z przyciskami. Android wymaga go do pracy w tle z mikrofonem.</td><td>ZALECANE</td></tr>
       <tr><td>Praca w tle</td><td>Żeby system nie usypiał nasłuchu.</td><td>ZALECANE</td></tr>
       <tr><td>Ekran alarmu</td><td>Komunikat alarmu na ekranie blokady. Android 14+ może poprosić o osobną zgodę.</td><td class="o">OPCJONALNE</td></tr>
@@ -450,7 +502,7 @@
   @media(max-width:900px){.chk{grid-template-columns:1fr}.chk>span{display:none}}
 </style>
 <section class="sec w" id="wymagania">
-  <div class="sh"><span class="n">10 / WYMAGANIA</span><div><h2 class="d">Zanim zaczniesz</h2></div></div>
+  <div class="sh"><span class="n">11 / WYMAGANIA</span><div><h2 class="d">Zanim zaczniesz</h2></div></div>
   <div class="chk"><span></span>
     <dl>
       <div><dt>SYSTEM</dt><dd>Android 8.0 lub nowszy.</dd></div>
