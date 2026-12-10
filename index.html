@@ -39,7 +39,7 @@
 </style>
 <header class="bar"><div class="w">
   <a class="logo d" href="#top"><img src="logo.png" alt="">Breakdown</a>
-  <nav aria-label="Nawigacja"><a href="#wyjatkowe">Wyjątkowe</a><a href="#tryby">Tryby</a><a href="#otoczenie">Otoczenie</a><a href="#alarm">Alarm</a><a href="#porownanie">Porównanie</a><a href="#uprawnienia">Uprawnienia</a></nav>
+  <nav aria-label="Nawigacja"><a href="#wyjatkowe">Wyjątkowe</a><a href="#tryby">Tryby</a><a href="#otoczenie">Otoczenie</a><a href="#alarm">Alarm</a><a href="#porownanie">Porównanie</a><a href="#uprawnienia">Uprawnienia</a><a href="#instalacja">Instalacja</a></nav>
   <a class="dl" href="https://github.com/nalatomojpies-maker/Sciszacz/releases/latest/download/Breakdown.apk">POBIERZ APK ↓</a>
   <button class="tt" id="tt" type="button" aria-label="Przełącz jasny lub ciemny motyw">CIEMNY</button>
 </div></header>
@@ -536,6 +536,59 @@
   footer .w{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-top:20px;padding-bottom:22px}
   footer a{color:#f3f0e9}
 </style>
+<style>
+  .inst{display:grid;grid-template-columns:120px 1fr 1fr;gap:24px}
+  .inst h3{font-size:30px;margin:0 0 10px}
+  .why{border-top:1px solid var(--ink)}
+  .why div{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}
+  .why b{font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.05em;color:var(--red);padding-top:2px}
+  .why span{color:var(--ink2)}
+  .steps2{list-style:none;margin:0;padding:0;counter-reset:i;border-top:1px solid var(--ink)}
+  .steps2 li{counter-increment:i;display:grid;grid-template-columns:44px 1fr;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}
+  .steps2 li::before{content:counter(i,decimal-leading-zero);font:600 13px "IBM Plex Mono",monospace;color:var(--red);padding-top:2px}
+  .steps2 span{color:var(--ink2)} .steps2 b{color:var(--ink)}
+  .ver{margin-top:22px;padding:16px 18px;border:2px solid var(--ink);font-size:14.5px}
+  .ver b{font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--red);display:block;margin-bottom:4px}
+  .inst .full{grid-column:2 / span 2}
+  @media(max-width:900px){.inst{grid-template-columns:1fr}.inst>span{display:none}.inst .full{grid-column:1}.why div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="sec w" id="instalacja">
+  <div class="sh"><span class="n">12 / INSTALACJA</span><div><h2 class="d">Spoza sklepu. Dlaczego i jak?</h2><p>Breakdown pobierasz jako plik APK, a nie ze Sklepu Play. Android i Play Protect mogą Cię wtedy ostrzec. To normalne przy aplikacjach spoza sklepu, ale warto wiedzieć, skąd się to bierze.</p></div></div>
+  <div class="inst">
+    <span></span>
+    <div>
+      <h3 class="d">Czemu ostrzeżenie?</h3>
+      <div class="why">
+        <div><b>NIEZNANE ŹRÓDŁO</b><span>Plik nie pochodzi ze Sklepu Play, więc Google go nie sprawdzał i nie zna autora.</span></div>
+        <div><b>MIKROFON W TLE</b><span>Aplikacja słucha otoczenia przy zgaszonym ekranie. Tak działa jej główna funkcja, ale z zewnątrz wygląda to podobnie jak u aplikacji szpiegujących.</span></div>
+        <div><b>SAMOAKTUALIZACJA</b><span>Breakdown umie pobrać i zainstalować swoją nową wersję. Systemy ochrony traktują takie uprawnienie jako ryzykowne.</span></div>
+        <div><b>EKRAN ALARMU</b><span>Alarm może pokazać się na ekranie blokady i pracować bez ograniczeń baterii. To też uprawnienia z listy „wrażliwych”.</span></div>
+        <div><b>JAK SPRAWDZIĆ</b><span>Nie ma reklam, kont ani analityki. Internet służy tylko do sprawdzania aktualizacji. Każde uprawnienie opisujemy w sekcji 10 i możesz je cofnąć w ustawieniach telefonu.</span></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="d">Czemu nie w Sklepie Play?</h3>
+      <div class="why">
+        <div><b>AKTUALIZACJE</b><span>Zasady Sklepu Play zabraniają aplikacjom aktualizowania się inaczej niż przez sklep. Breakdown aktualizuje się sam z GitHuba, więc nowe wersje trafiają do Ciebie od razu.</span></div>
+        <div><b>UPRAWNIENIA</b><span>Mikrofon w tle i instalowanie pakietów wymagają w sklepie osobnych deklaracji i przeglądu. Taki przegląd może zablokować funkcje, na których opiera się aplikacja.</span></div>
+        <div><b>PROJEKT HOBBY</b><span>To darmowy projekt jednej osoby. Publikacja w sklepie wymaga konta deweloperskiego, testów i formalności.</span></div>
+      </div>
+    </div>
+    <div class="full">
+      <h3 class="d" style="margin-top:28px">Jak zainstalować</h3>
+      <ol class="steps2">
+        <li><span><b>Pobierz plik Breakdown.apk</b> przyciskiem na tej stronie, najlepiej w przeglądarce na telefonie.</span></li>
+        <li><span><b>Otwórz pobrany plik</b> z powiadomienia lub z folderu Pobrane.</span></li>
+        <li><span><b>Zezwól przeglądarce na instalowanie aplikacji.</b> Android sam zaproponuje przejście do ustawień „Instaluj nieznane aplikacje”. Włącz to dla przeglądarki i wróć.</span></li>
+        <li><span><b>Ostrzeżenie Play Protect:</b> wybierz „Więcej szczegółów”, a potem „Zainstaluj mimo to”. Możesz też zlecić skanowanie aplikacji.</span></li>
+        <li><span><b>Uruchom Breakdown</b> i zezwól na mikrofon oraz powiadomienia. Samouczek przeprowadzi Cię przez resztę.</span></li>
+        <li><span><b>Po instalacji możesz cofnąć</b> zgodę przeglądarki na instalowanie aplikacji. Breakdown poprosi o swoją zgodę przy pierwszej aktualizacji.</span></li>
+      </ol>
+      <p class="ver"><b>WERYFIKACJA DEWELOPERÓW</b>Google wprowadza wymóg, by aplikacje instalowane na certyfikowanych telefonach z Androidem pochodziły od zweryfikowanych deweloperów. W 2026 roku dotyczy to tylko kilku krajów, a globalnie ma ruszyć w 2027 roku. Aplikacje od niezweryfikowanych autorów nadal da się zainstalować, ale przez dodatkowe potwierdzenie ryzyka w ustawieniach.</p>
+    </div>
+  </div>
+</section>
+
 <section class="end"><div class="w">
   <h2 class="d">Ktoś mówi. Ty słyszysz.</h2>
   <a href="https://github.com/nalatomojpies-maker/Sciszacz/releases/latest/download/Breakdown.apk">POBIERZ BREAKDOWN.APK ↓</a>
